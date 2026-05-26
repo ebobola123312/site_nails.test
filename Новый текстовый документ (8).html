@@ -567,46 +567,36 @@ footer{
 
 <!-- EMAILJS -->
 
+<!-- EMAILJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-emailjs.init("IYA6xHDabgKCIUtzB");
+    emailjs.init("IYA6xHDabgKCIUtzB");
 
-document
-.getElementById("contact-form")
-.addEventListener("submit", function(event){
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
 
-    event.preventDefault();
-
-    emailjs.sendForm(
-        "service_k5j64k4",
-        "template_ltz1b86",
-        this
-    )
-
-    .then(function(){
-
-        document.getElementById("success-message").innerHTML =
-        "Заявка успешно отправлена!";
-
-        document
-        .getElementById("contact-form")
-        .reset();
-
-    })
-
-    .catch(function(error){
-
-        document.getElementById("success-message").innerHTML =
-        "Ошибка отправки";
-
-        console.log(error);
+        emailjs.sendForm(
+            "service_hwfdosq",
+            "template_axjotwn",
+            this
+        )
+        .then(function () {
+            document.getElementById("success-message").innerText =
+                "Заявка успешно отправлена!";
+            document.getElementById("contact-form").reset();
+        })
+        .catch(function (error) {
+            console.log("EMAILJS ERROR:", error);
+            document.getElementById("success-message").innerText =
+                "Ошибка отправки";
+        });
 
     });
 
 });
-
 </script>
 
 </body>
