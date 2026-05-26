@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Nails Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#fffafc;
+    color:#333;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:white;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#e68ba8;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#e68ba8;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:64px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#e68ba8;
+    color:white;
+    text-decoration:none;
+    border:none;
+    border-radius:40px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#d96d90;
+    transform:translateY(-2px);
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+}
+
+.service-card h3{
+    margin:20px 0 10px;
+    color:#e68ba8;
+}
+
+.price-list{
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+}
+
+.price-item{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid #eee;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.testimonial{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+}
+
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+input,
+textarea{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:140px;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px 0;
+}
+
+.success-message{
+    margin-top:15px;
+    color:green;
+    font-weight:600;
+}
+
+@media(max-width:900px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .about,
+    .contact-wrapper{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <nav>
+
+            <div class="logo">
+                Luxury Nails
+            </div>
+
+            <ul>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#price">Прайс</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+
+    <div class="container">
+
+        <h1>
+            Студия маникюра и педикюра
+        </h1>
+
+        <p>
+            Идеальные ногти. Премиальный сервис. Атмосфера красоты.
+        </p>
+
+        <a href="#contact" class="btn">
+            Записаться онлайн
+        </a>
+
+    </div>
+
+</section>
+
+<section id="services">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Наши услуги</h2>
+            <p>Профессиональный уход и современный дизайн</p>
+        </div>
+
+        <div class="services">
+
+            <div class="service-card">
+                <h3>Маникюр</h3>
+                <p>Классический, аппаратный и комбинированный маникюр.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Педикюр</h3>
+                <p>SPA-педикюр, обработка стоп и покрытие гель-лаком.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Nail Design</h3>
+                <p>Авторский дизайн, френч, стразы и трендовые покрытия.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Наращивание</h3>
+                <p>Укрепление и моделирование ногтей любой формы.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="price">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Прайс-лист</h2>
+            <p>Красота по доступным ценам</p>
+        </div>
+
+        <div class="price-list">
+
+            <div class="price-item">
+                <span>Маникюр + покрытие</span>
+                <strong>2500 ₽</strong>
+            </div>
+
+            <div class="price-item">
+                <span>Педикюр</span>
+                <strong>3200 ₽</strong>
+            </div>
+
+            <div class="price-item">
+                <span>Наращивание</span>
+                <strong>4500 ₽</strong>
+            </div>
+
+            <div class="price-item">
+                <span>Дизайн ногтей</span>
+                <strong>от 500 ₽</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Наши работы</h2>
+            <p>Посмотрите примеры наших работ</p>
+        </div>
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=800&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=800&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=800&auto=format&fit=crop">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>О студии</h2>
+            <p>Luxury Nails — территория красоты и комфорта</p>
+        </div>
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1000&auto=format&fit=crop">
+
+            <div>
+
+                <h3 style="font-size:32px;margin-bottom:20px;">
+                    Мы создаем идеальный сервис
+                </h3>
+
+                <p>
+                    Наши мастера используют только качественные материалы,
+                    современные техники и стерильные инструменты.
+                </p>
+
+                <br>
+
+                <p>
+                    Более 3000 довольных клиентов доверяют нам свою красоту.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Отзывы клиентов</h2>
+            <p>Что говорят о нас</p>
+        </div>
+
+        <div class="testimonials">
+
+            <div class="testimonial">
+                <p>
+                    “Самый аккуратный маникюр, который мне делали.”
+                </p>
+                <br>
+                <strong>— Анна</strong>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    “Огромный выбор дизайнов и очень приятная атмосфера.”
+                </p>
+                <br>
+                <strong>— Мария</strong>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    “Педикюр просто великолепный. Всё стерильно.”
+                </p>
+                <br>
+                <strong>— Екатерина</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Контакты</h2>
+            <p>Оставьте заявку и мы свяжемся с вами</p>
+        </div>
+
+        <div class="contact-wrapper">
+
+            <div>
+
+                <h3 style="margin-bottom:20px;">
+                    Наш адрес
+                </h3>
+
+                <p>📍 Москва, ул. Красоты, 25</p>
+                <p>📞 +7 (999) 123-45-67</p>
+                <p>📩 sascacall@mail.ru</p>
+
+                <br>
+
+                <h3>Режим работы</h3>
+
+                <p>Пн–Вс: 10:00 – 22:00</p>
+
+            </div>
+
+            <form id="contact-form">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Ваше имя"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Телефон"
+                    required
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Комментарий"
+                ></textarea>
+
+                <button type="submit" class="btn">
+                    Оставить заявку
+                </button>
+
+                <div class="success-message" id="success-message"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="container">
+        <p>
+            © 2026 Luxury Nails Studio
+        </p>
+    </div>
+
+</footer>
+
+<!-- EMAILJS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+
+emailjs.init("IYA6xHDabgKCIUtzB");
+
+document
+.getElementById("contact-form")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    emailjs.sendForm(
+        "service_k5j64k4",
+        "template_ltz1b86",
+        this
+    )
+
+    .then(function(){
+
+        document.getElementById("success-message").innerHTML =
+        "Заявка успешно отправлена!";
+
+        document
+        .getElementById("contact-form")
+        .reset();
+
+    })
+
+    .catch(function(error){
+
+        document.getElementById("success-message").innerHTML =
+        "Ошибка отправки";
+
+        console.log(error);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
